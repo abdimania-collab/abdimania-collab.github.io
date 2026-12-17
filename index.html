@@ -1,87 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Islamic Hub</title>
-  <style>
-    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --sub: #475569; --acc: #047857; --bdr: #e2e8f0; }
-    body.dark { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --sub: #94a3b8; --acc: #10b981; --bdr: #334155; }
-    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 0 auto; padding: 28px 16px 50px; background: var(--bg); color: var(--text); }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    h1 { margin: 0; font-size: 26px; }
-    .btn { background: var(--card); color: var(--text); border: 1px solid var(--bdr); padding: 6px 12px; font-size: 13px; border-radius: 999px; cursor: pointer; }
-    .date { font-size: 14px; color: var(--acc); font-weight: 600; margin-bottom: 22px; }
-    .grid { display: flex; flex-direction: column; gap: 16px; }
-    a.app-card { display: flex; align-items: center; gap: 16px; text-decoration: none; background: var(--card); border: 1px solid var(--bdr); border-radius: 18px; padding: 20px; color: var(--text); box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: transform 0.15s, border-color 0.15s; }
-    a.app-card:active { transform: scale(0.98); border-color: var(--acc); }
-    .icon { font-size: 36px; width: 56px; height: 56px; border-radius: 14px; background: rgba(4, 120, 87, 0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .info h2 { margin: 0 0 4px; font-size: 18px; color: var(--text); }
-    .info p { margin: 0; font-size: 13px; color: var(--sub); line-height: 1.4; }
-  </style>
-</head>
-<body>
-  <div class="top">
-    <h1>🌙 Islamic Hub</h1>
-    <button id="themeBtn" class="btn">🌙 Dark</button>
-  </div>
-  <div id="todayDate" class="date"></div>
+window.ADHKAR_FULL.morning.push(
+  { id: 'm22', t: 100, title: '22. Planting Trees in Paradise (100x)', ar: 'سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ', tr: 'SubhanAllahil-Adhimi wa bihamdih.', en: 'Glory and praise be to Allah, the Supreme.' },
+  { id: 'm23', t: 100, title: '23. Seeking Forgiveness (100x)', ar: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', tr: 'Astaghfirullaha wa atubu ilayh.', en: 'I seek the forgiveness of Allah and repent to Him.' },
+  { id: 'm24', t: 1, title: '24. Refuge from Evil of Creation', ar: 'اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ', tr: 'Allahumma Alimal-ghaybi wash-shahadati fatiras-samawati wal-ard, Rabba kulli shayin wa malikah, ashhadu an la ilaha illa Ant, audhu bika min sharri nafsi, wa min sharrish-Shaytani wa shirkih.', en: 'O Allah, Knower of the unseen and the seen, Creator of the heavens and the earth, Lord and Sovereign of all things, I bear witness that none has the right to be worshipped except You. I seek refuge in You from the evil of my soul and from the evil of Shaytan and his idolatry.' }
+);
 
-  <div class="grid">
-    <a class="app-card" href="/quran-finder/">
-      <div class="icon">📖</div>
-      <div class="info">
-        <h2>Quran Finder</h2>
-        <p>Voice & text search, mutashābihāt matching, and reciter audio</p>
-      </div>
-    </a>
-
-    <a class="app-card" href="/adhkar-companion/">
-      <div class="icon">📿</div>
-      <div class="info">
-        <h2>Adhkār & Tasbīḥ</h2>
-        <p>Full Ḥiṣn al-Muslim Morning, Evening, After Ṣalāh & Sleep counters</p>
-      </div>
-    </a>
-
-    <a class="app-card" href="/prayer-qiblah/">
-      <div class="icon">🕌</div>
-      <div class="info">
-        <h2>Prayer Times & Qiblah</h2>
-        <p>Live London countdown, daily timetable & Qiblah compass</p>
-      </div>
-    </a> 
-        <a class="app-card" href="/mutashabihat-quiz/">
-      <div class="icon">🧠</div>
-      <div class="info">
-        <h2>Mutashābihāt Quiz</h2>
-        <p>Test your memory on similar Quranic verses and subtle differences</p>
-      </div>
-    </a>
-
-  </div>
-
-  <script>
-    const themeBtn = document.getElementById('themeBtn');
-    if (localStorage.getItem('hubTheme') === 'dark') { document.body.classList.add('dark'); themeBtn.textContent = '☀️ Light'; }
-    themeBtn.onclick = function() {
-      const d = document.body.classList.toggle('dark');
-      themeBtn.textContent = d ? '☀️ Light' : '🌙 Dark';
-      localStorage.setItem('hubTheme', d ? 'dark' : 'light');
-    };
-    const now = new Date();
-    const greg = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const months = new Array('Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul Qadah', 'Dhul Hijjah');
-    let hijri = '';
-    try {
-      const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(now);
-      const d = parts.find(function(p) { return p.type === 'day'; }).value;
-      const m = parseInt(parts.find(function(p) { return p.type === 'month'; }).value, 10) - 1;
-      const y = parts.find(function(p) { return p.type === 'year'; }).value;
-      hijri = ' • ' + d + ' ' + months[m] + ' ' + y + ' AH';
-    } catch (e) {}
-    document.getElementById('todayDate').textContent = greg + hijri;
-  </script>
-
-</body> 
-</html>
+window.ADHKAR_FULL.evening.push(
+  { id: 'e17', t: 4, title: '17. Witnessing Oneness (4x)', ar: 'اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ', tr: 'Allahumma inni amsaytu ushhiduka, wa ushhidu hamalata arshika, wa malaikataka, wa jamia khalqika, annaka AntAllahu la ilaha illa Anta wahdaka la sharika laka, wa anna Muhammadan abduka wa Rasuluk.', en: 'O Allah, verily I have reached the evening and call on You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah, none has the right to be worshipped except You alone, without partner, and that Muhammad is Your Servant and Messenger.' },
+  { id: 'e18', t: 1, title: '18. Gratitude for Evening Blessings', ar: 'اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ', tr: 'Allahumma ma amsa bi min nimatin aw bi-ahadin min khalqika faminka wahdaka la sharika laka, falakal-hamdu wa lakash-shukr.', en: 'O Allah, whatever blessing has been received by me or anyone of Your creation is from You alone, You have no partner. All praise and thanks are due to You.' },
+  { id: 'e19', t: 7, title: '19. Sufficiency in Allah (7x)', ar: 'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ', tr: 'HasbiyAllahu la ilaha illa Huwa, alayhi tawakkaltu wa Huwa Rabbul-Arshil-Adhim.', en: 'Allah is sufficient for me. There is none worthy of worship but Him. I have placed my trust in Him, He is Lord of the Majestic Throne.' },
+  { id: 'e20', t: 3, title: '20. Weighted Tasbih (3x)', ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ', tr: 'SubhanAllahi wa bihamdihi: adada khalqihi, wa rida nafsihi, wa zinata arshihi, wa midada kalimatih.', en: 'Glory and praise be to Allah, as much as the number of His creation, as much as pleases Him, as much as the weight of His Throne, and as much as the ink of His words.' },
+  { id: 'e21', t: 1, title: '21. Refuge from Evil of Creation', ar: 'اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ', tr: 'Allahumma Alimal-ghaybi wash-shahadati fatiras-samawati wal-ard, Rabba kulli shayin wa malikah, ashhadu an la ilaha illa Ant, audhu bika min sharri nafsi, wa min sharrish-Shaytani wa shirkih.', en: 'O Allah, Knower of the unseen and the seen, Creator of the heavens and the earth, Lord and Sovereign of all things, I bear witness that none has the right to be worshipped except You.' },
+  { id: 'e22', t: 100, title: '22. Planting Trees in Paradise (100x)', ar: 'سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ', tr: 'SubhanAllahil-Adhimi wa bihamdih.', en: 'Glory and praise be to Allah, the Supreme.' },
+  { id: 'e23', t: 100, title: '23. Seeking Forgiveness (100x)', ar: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', tr: 'Astaghfirullaha wa atubu ilayh.', en: 'I seek the forgiveness of Allah and repent to Him.' }
+);
